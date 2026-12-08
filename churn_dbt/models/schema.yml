@@ -1,0 +1,63 @@
+version: 2
+
+models:
+  - name: clean_transactions
+    columns:
+      - name: CustomerID
+        tests:
+          - not_null
+
+  - name: clean_transactions_v2
+    columns:
+      - name: CustomerID
+        tests:
+          - not_null
+
+  - name: visits
+    columns:
+      - name: CustomerID
+        tests:
+          - not_null
+
+      - name: InvoiceNo
+        tests:
+          - unique
+          - not_null
+
+  - name: folds
+    columns:
+      - name: fold_set
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['train', 'test']
+
+  - name: eligible_customers
+    columns:
+      - name: CustomerID
+        tests:
+          - not_null
+
+  - name: labels
+    columns:
+      - name: CustomerID
+        tests:
+          - not_null
+      - name: churned
+        tests:
+          - not_null
+          - accepted_values:
+              values: [0, 1]
+              quote: false
+
+  - name: training_data
+    columns:
+      - name: CustomerID
+        tests:
+          - not_null
+      - name: churned
+        tests:
+          - not_null
+          - accepted_values:
+              values: [0, 1]
+              quote: false
